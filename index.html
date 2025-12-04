@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡El Regalo MÁS ÉPICO para Daniaa! 👑</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fce0e8 0%, #f7d2f4 100%); /* Fondo degradado épico */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #333;
+        }
+        
+        /* Contenedor Principal (Haga clic para abrir) */
+        .gift-container {
+            position: relative;
+            width: 350px; /* Tamaño un poco más grande */
+            height: 350px;
+            cursor: pointer;
+            transition: transform 0.6s ease-in-out;
+            perspective: 1500px; /* Más perspectiva 3D */
+            animation: pulse-shadow 2s infinite alternate; /* Animación de sombra sutil */
+        }
+        
+        @keyframes pulse-shadow {
+            from { box-shadow: 0 10px 30px rgba(255, 0, 150, 0.4); }
+            to { box-shadow: 0 20px 40px rgba(255, 0, 150, 0.6); }
+        }
+
+        /* La Caja de Regalo */
+        .gift-box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #c90076; /* Rosa Fuerte */
+            border-radius: 15px;
+            transition: all 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        /* Tapa del Regalo */
+        .gift-lid {
+            position: absolute;
+            top: -10px; 
+            width: 105%; /* Ligeramente más grande que la caja */
+            height: 80px; /* Tapa más alta */
+            left: -2.5%;
+            background-color: #ff1493; /* Rosa Profundo */
+            border-radius: 15px 15px 0 0;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Transición de rebote exagerada */
+            transform-origin: bottom center;
+            z-index: 20;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* El Lazo Dorado con Brillo */
+        .gift-ribbon-v, .gift-ribbon-h {
+            position: absolute;
+            background: linear-gradient(to bottom, #ffd700, #ffae00, #ffd700); /* Efecto dorado */
+            box-shadow: 0 0 10px #ffcc00; /* Brillo dorado */
+        }
+
+        .gift-ribbon-v {
+            width: 40px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .gift-ribbon-h {
+            width: 100%;
+            height: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        
+        /* MOÑO / BOW */
+        .bow {
+            position: absolute;
+            top: 60px; /* Posición sobre la tapa */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: transparent;
+            z-index: 30;
+        }
+
+        .bow::before, .bow::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ffcc00; /* Dorado */
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px #ffea87; /* Brillo interior */
+            transition: transform 0.5s;
+        }
+
+        .bow::before { left: 0; transform: rotate(45deg); }
+        .bow::after { right: 0; transform: rotate(-45deg); }
+        .bow-center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffc400;
+            top: 30px;
+            left: 30px;
+            border-radius: 50%;
+            z-index: 35;
+        }
+
+        /* ESTADO ABIERTO */
+        .gift-container.open .gift-lid {
+            transform: translateY(-200px) rotateX(20deg) rotateY(10deg);
+            opacity: 0.9;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gift-container.open .bow::before { transform: rotate(45deg) scale(1.2) translateY(-10px); }
+        .gift-container.open .bow::after { transform: rotate(-45deg) scale(1.2) translateY(-10px); }
+
+        /* Contenido Revelado */
+        .gift-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-sizing: border-box;
+            background-color: #fff; /* Fondo blanco para el contenido */
+            border-radius: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease 1s, visibility 1.5s ease 1s; /* Retraso para que la tapa se levante */
+            z-index: 5;
+            text-align: center;
+        }
+
+        .gift-container.open .gift-content {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .card {
+            width: 90%;
+            padding: 25px 15px;
+            margin-top: 25px;
+            /* El color épico y rosa */
+            background: linear-gradient(135deg, #ff6b81, #ff9ff3); 
+            color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            border: 3px solid #fff; /* Borde interior blanco */
+            animation: card-pop 1s ease-out 1.5s forwards;
+            transform: scale(0.8);
+            opacity: 0;
+        }
+        
+        @keyframes card-pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .card-value {
+            font-size: 3em; /* Tamaño de fuente gigante */
+            margin: 10px 0 20px;
+            font-weight: 900;
+            color: #ffea87; /* Dorado para el valor */
+            text-shadow: 3px 3px #c90076; /* Contorno épico */
+        }
+        
+        .bank-message {
+            font-size: 1.2em;
+            font-weight: 700;
+            background-color: #c90076;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        /* Animación de Confeti */
+        .confetti {
+            position: fixed; /* Fijo para que cubra toda la pantalla */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            border-radius: 2px;
+            opacity: 0;
+            animation: confetti-fall 4s ease-in forwards;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(1000deg); opacity: 0; }
+        }
+        
+        /* Estilos de Texto */
+        h1 {
+            color: #ff1493; /* Rosa vibrante */
+            margin-bottom: 5px;
+            font-size: 2em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="confetti" id="confetti"></div>
+
+    <div class="gift-container" id="giftBox">
+        
+        <div class="bow">
+            <div class="bow-center"></div>
+        </div>
+        
+        <div class="gift-lid"></div>
+        
+        <div class="gift-box">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+        </div>
+        
+        <div class="gift-content">
+            <h1>👑 ¡FELICIDADES DANIAA! 💖</h1>
+            <p>¡Este es tu regalo super especial!</p>
+            
+            <div class="card">
+                <p>Tu Tarjeta de Regalo Exclusiva</p>
+                <div class="card-value">
+                    €200 
+                </div>
+                <div class="bank-message">
+                    ➡️ ¡MIRA TU CUENTA DE BANCO! ⬅️
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        const confettiContainer = document.getElementById('confetti');
+
+        giftBox.addEventListener('click', () => {
+            if (giftBox.classList.contains('open')) {
+                return;
+            }
+            
+            // 1. Abrir el regalo
+            giftBox.classList.add('open');
+            
+            // 2. Ejecutar la animación de confeti
+            launchConfetti();
+
+            // 3. Añadir vibración y un sonido opcional (si quieres añadir un <audio> más tarde)
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 200]); // Patrón de vibración más épico
+            }
+        });
+        
+        // Función para lanzar el confeti (más densidad y colores)
+        function launchConfetti() {
+            const colors = ['#ff6b81', '#ff9ff3', '#ffcc00', '#c90076', '#fff', '#ffd700']; 
+            const count = 100; // El doble de confeti!
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.animationDelay = `${Math.random() * 0.8}s`;
+                piece.style.animationDuration = `${3 + Math.random() * 2}s`;
+                piece.style.transform = `scale(${0.5 + Math.random() * 0.5})`; // Diferentes tamaños
+                
+                confettiContainer.appendChild(piece);
+            }
+            
+            // Limpiar confeti
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+            }, 6000);
+        }
+
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
